@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 14% 99%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 227 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 14% 99%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 66 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 227 100% 50%;
+    --radius: 0.625rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --fresh: 162 63% 55%;
+    --lemon: 66 100% 50%;
+    --cobalt: 227 100% 50%;
+    --skyblue: 212 100% 68%;
+    --peach: 30 100% 77%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.12s; }
+.reveal-delay-2 { transition-delay: 0.24s; }
+.reveal-delay-3 { transition-delay: 0.36s; }
+.reveal-delay-4 { transition-delay: 0.48s; }
+
+/* ===== HERO ANIMATIONS ===== */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+@keyframes confettiPop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.hero-badge {
+  animation: heroFadeUp 0.7s ease-out 0.3s both;
+}
+.hero-title {
+  animation: heroFadeUp 0.8s ease-out 0.5s both;
+}
+.hero-desc {
+  animation: heroFadeUp 0.7s ease-out 0.7s both;
+}
+.hero-cta {
+  animation: heroFadeUp 0.7s ease-out 0.9s both;
+}
+.hero-image {
+  animation: heroFadeIn 1s ease-out 0.6s both;
+}
+.hero-float {
+  animation: float 3s ease-in-out infinite;
+}
+.hero-pulse {
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+
+/* ===== BUTTON INTERACTIONS ===== */
+.btn-bounce {
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+.btn-bounce:hover {
+  transform: scale(1.06);
+}
+.btn-bounce:active {
+  transform: scale(0.95);
+}
+
+/* ===== FLAVOR CARD 3D TILT ===== */
+.flavor-card {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+.flavor-card:hover {
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== PRODUCT CARD PERSPECTIVE ===== */
+.product-perspective {
+  perspective: 1200px;
+}
+.product-inner {
+  transition: transform 0.6s ease-out, box-shadow 0.4s ease-out;
+  transform-style: preserve-3d;
+}
+.product-inner:hover {
+  transform: rotateY(3deg) rotateX(-2deg) translateZ(20px);
+  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== BLINKING DOT ===== */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.blink-dot {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+/* ===== CONFETTI POP ===== */
+.confetti-pop {
+  animation: confettiPop 0.5s ease-out;
+}
+
+/* ===== NAV BLUR ===== */
+.nav-blur {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ===== MARQUEE ===== */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 20s linear infinite;
+}
+
+/* ===== HORIZONTAL SCROLL GALLERY ===== */
+.h-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.h-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== ORDER MODAL ===== */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.modal-in {
+  animation: modalIn 0.4s ease-out;
+}
+
+/* ===== MOBILE RESPONSIVE HELPERS ===== */
+@media (max-width: 768px) {
+  .product-inner:hover {
+    transform: none;
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+  }
+}
